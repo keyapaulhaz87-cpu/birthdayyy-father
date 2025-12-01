@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Amit Paul — Made by Ankan</title>
+<style>
+  :root{
+    --bg1: linear-gradient(135deg,#fff7f2,#ffeef6);
+    --accent:#ff4d79;
+    --muted:#6b6b6b;
+    --card:#ffffffee;
+  }
+  html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+  body{background:var(--bg1);display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden;}
+  .app{width:100%;max-width:900px;background:transparent;position:relative}
+  .slide{display:none;background:var(--card);border-radius:16px;padding:28px 26px 46px;box-shadow:0 10px 30px rgba(0,0,0,0.08);min-height:60vh;box-sizing:border-box;position:relative}
+  .slide.active{display:block;animation:slideIn .5s ease}
+  @keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h1{color:var(--accent);margin:8px 0;font-size:28px;text-align:center}
+  h2{subhead:20px;margin:6px 0;font-size:18px;color:#333;text-align:center}
+  p{color:var(--muted);margin:10px 0;text-align:center}
+  .footer-note{position:absolute;left:18px;right:18px;bottom:14px;text-align:center;color:#444;font-size:14px}
+  .controls{display:flex;gap:10px;justify-content:center;margin-top:20px}
+  button{background:var(--accent);border:none;color:#fff;padding:10px 18px;border-radius:10px;font-size:16px;cursor:pointer;box-shadow:0 6px 12px rgba(255,77,121,0.12)}
+  button[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+  .small-btn{background:#6b6b6b}
+  /* Clock */
+  .clock-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .countdown{font-size:36px;font-weight:700;color:#222;letter-spacing:1px;background:rgba(255,255,255,0.6);padding:12px 18px;border-radius:12px;min-width:260px;text-align:center}
+  .target-text{font-size:14px;color:#555}
+  /* Candles / cake */
+  .cake-row{display:flex;gap:8px;justify-content:center;margin-top:20px}
+  .candle{width:24px;height:56px;background:linear-gradient(#ffb84d,#ff7733);border-radius:6px;position:relative;display:inline-block;box-shadow:0 4px 8px rgba(0,0,0,0.12);cursor:pointer}
+  .flame{position:absolute;left:50%;transform:translateX(-50%);top:-12px;width:12px;height:18px;background:radial-gradient(circle at 35% 30%,#fff8a6,#ffd24d 40%,#ff7a3d 60%);border-radius:50% 50% 30% 30%;filter:drop-shadow(0 2px 6px rgba(255,100,50,0.25));animation:flick 360ms infinite}
+  @keyframes flick{0%{opacity:1}50%{opacity:.45}100%{opacity:1}}
+  .candle.out{background:linear-gradient(#e6e6e6,#bdbdbd)}
+  /* realistic cake (circle) + slices */
+  .cake-plate{width:340px;margin:20px auto 0;position:relative;display:flex;justify-content:center;align-items:flex-end;height:220px}
+  .cake-shape{width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 35% 25%, #fff, #ffe6e6 40%);box-shadow:0 14px 28px rgba(0,0,0,0.12);position:relative;overflow:visible;display:block}
+  .cake-top{position:absolute;left:8%;right:8%;top:8%;height:44%;border-radius:50%;background:linear-gradient(#ffdbe6,#ffc6d9);box-shadow:inset 0 6px 10px rgba(255,255,255,0.2)}
+  /* Four slices as full-size wedges using clip-path; each slice rotates/translates outward when .cut applied */
+  .slice {
+    position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;
+    transition:transform .9s cubic-bezier(.2,.9,.2,1);
+    overflow:hidden;
+  }
+  .slice .fill {position:absolute;left:0;top:0;width:100%;height:100%;}
+  .slice.s1 {clip-path: polygon(50% 50%, 100% 50%, 100% 0%, 50% 0%); }
+  .slice.s2 {clip-path: polygon(50% 50%, 100% 50%, 100% 100%, 50% 100%); }
+  .slice.s3 {clip-path: polygon(50% 50%, 50% 100%, 0% 100%, 0% 50%); }
+  .slice.s4 {clip-path: polygon(50% 50%, 0% 50%, 0% 0%, 50% 0%); }
+  /* positions outward when cut */
+  .cake-cut .slice.s1 { transform: translate(70px,-30px) rotate(6deg); }
+  .cake-cut .slice.s2 { transform: translate(70px,30px) rotate(-6deg); }
+  .cake-cut .slice.s3 { transform: translate(-70px,40px) rotate(6deg); }
+  .cake-cut .slice.s4 { transform: translate(-70px,-40px) rotate(-6deg); }
+  /* decorations on cake */
+  .sprinkle{position:absolute;width:6px;height:6px;border-radius:50%;background:#ff6b9a;box-shadow:0 0 6px rgba(255,107,154,0.7)}
+  /* falling chocolates & flowers */
+  .fall-wrap{position:fixed;inset:0;pointer-events:none;z-index:40}
+  .fall-item{position:absolute;width:18px;height:18px;opacity:0.95;animation:fall linear forwards;transform-origin:center}
+  @keyframes fall{0%{transform:translateY(-10vh) rotate(0) scale(.8);opacity:0}20%{opacity:1}100%{transform:translateY(110vh) rotate(720deg) scale(1);opacity:1}}
+  /* quotes grid */
+  .quotes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+  .quote-card{background:#fff;border-radius:10px;padding:12px;box-shadow:0 6px 12px rgba(0,0,0,0.04);font-style:italic;color:#333;opacity:0;transform:translateY(6px);transition:opacity .45s, transform .45s}
+  .quote-card.show{opacity:1;transform:none}
+  /* crackers explosion (burst) */
+  .burst-wrap{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .burst-piece{position:absolute;border-radius:50%;opacity:0;transform:scale(.2)}
+  /* final slide */
+  .final-quote{font-size:20px;color:#222;margin:20px 0;text-align:center}
+  /* responsive */
+  @media (max-width:520px){.countdown{font-size:28px;min-width:200px}.cake-plate{width:260px;height:180px}.cake-shape{width:200px;height:200px}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- SLIDE 0: Welcome with clock -->
+  <section id="slide0" class="slide active" aria-live="polite">
+    <div style="text-align:center">
+      <h1>Welcome!</h1>
+      <h2>We're Celebrating — Special Night</h2>
+      <div class="clock-wrap">
+        <div class="countdown" id="countdown">Loading...</div>
+        <div class="target-text">Countdown to <strong>12:00 AM, 2nd December</strong></div>
+      </div>
+
+      <div class="controls" style="margin-top:24px">
+        <button id="okBtn">OK</button>
+      </div>
+    </div>
+    <div class="footer-note">Made by Ankan</div>
+  </section>
+
+  <!-- SLIDE 1: Ankan wants to say something (no Back) -->
+  <section id="slide1" class="slide" aria-live="polite">
+    <h1>Ankan wants to say you something...</h1>
+    <p style="font-size:16px;color:#333">Click open to see the surprise message.</p>
+    <div class="controls">
+      <button id="openBtn">Open</button>
+    </div>
+    <div class="footer-note">Made by Ankan</div>
+  </section>
+
+  <!-- SLIDE 2: Happy Birthday with candles -->
+  <section id="slide2" class="slide" aria-live="polite">
+    <h1 style="font-size:24px">Happy Birthday — Dear Papa Amit Paul</h1>
+    <p>Make a wish. Blow all candles with one click!</p>
+
+    <div class="cake-row" aria-hidden="false" id="candleRow" style="margin-bottom:8px">
+      <!-- 6 candles -->
+      <div class="candle" data-id="1"><span class="flame"></span></div>
+      <div class="candle" data-id="2"><span class="flame"></span></div>
+      <div class="candle" data-id="3"><span class="flame"></span></div>
+      <div class="candle" data-id="4"><span class="flame"></span></div>
+      <div class="candle" data-id="5"><span class="flame"></span></div>
+      <div class="candle" data-id="6"><span class="flame"></span></div>
+    </div>
+
+    <div class="controls">
+      <button id="blowBtn">Blow All Candles</button>
+      <button id="nextAfterBlow" style="display:none">Next</button>
+    </div>
+
+    <div class="footer-note">Made by Ankan</div>
+  </section>
+
+  <!-- SLIDE 3: Cake cutting (cake at bottom) -->
+  <section id="slide3" class="slide" aria-live="polite">
+    <h1>Time to Cut the Cake!</h1>
+
+    <div class="cake-plate" aria-hidden="false">
+      <div class="cake-shape" id="cake">
+        <div class="cake-top"></div>
+        <!-- four slices -->
+        <div class="slice s1"><div class="fill" style="background:linear-gradient(#ffefef,#ffd8e5)"></div></div>
+        <div class="slice s2"><div class="fill" style="background:linear-gradient(#ffefef,#ffd8e5)"></div></div>
+        <div class="slice s3"><div class="fill" style="background:linear-gradient(#ffefef,#ffd8e5)"></div></div>
+        <div class="slice s4"><div class="fill" style="background:linear-gradient(#ffefef,#ffd8e5)"></div></div>
+        <!-- sprinkles -->
+        <div class="sprinkle" style="left:32%;top:28%"></div>
+        <div class="sprinkle" style="left:46%;top:20%"></div>
+        <div class="sprinkle" style="left:62%;top:30%"></div>
+      </div>
+    </div>
+
+    <p>Click <strong>Cut Cake</strong> to slice — chocolates & flowers will shower until you click Next.</p>
+    <div class="controls">
+      <button id="cutBtn">Cut Cake</button>
+      <button id="nextAfterCut" style="display:none">Next</button>
+    </div>
+
+    <div class="footer-note">Made by Ankan</div>
+  </section>
+
+  <!-- SLIDE 4: Six quotes (appear 1 by 1) -->
+  <section id="slide4" class="slide" aria-live="polite">
+    <h1>Wishing You — 6 Special Quotes</h1>
+    <div class="quotes-grid" id="quotesGrid">
+      <div class="quote-card">“Happy Birthday, Papa. Your love has built our home.”</div>
+      <div class="quote-card">“To the one who taught me strength, kindness and courage.”</div>
+      <div class="quote-card">“May your day be as bright as your heart.”</div>
+      <div class="quote-card">“Thank you for your endless love and support.”</div>
+      <div class="quote-card">“You are our hero — today we celebrate you.”</div>
+      <div class="quote-card">“Wishing you joy, health and all the happiness.”</div>
+    </div>
+
+    <div class="controls" style="margin-top:20px">
+      <button id="nextAfterQuotes" style="display:none">Next</button>
+    </div>
+
+    <div class="footer-note">Made by Ankan</div>
+  </section>
+
+  <!-- SLIDE 5: Best father + explosion crackers animation -->
+  <section id="slide5" class="slide" aria-live="polite">
+    <h1>Best Father in the World</h1>
+    <p style="font-size:16px;color:#333">You are the best father — happiest birthday!</p>
+
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:8px">
+      <div class="quote-card" style="max-width:520px;opacity:1;transform:none">“Any man can be a father, but it takes someone special to be a dad.” — You are that special one.</div>
+    </div>
+
+    <div class="controls" style="margin-top:22px">
+      <button id="nextToFinal">Next</button>
+    </div>
+
+    <!-- burst wrap for crackers -->
+    <div class="burst-wrap" id="burstWrap" aria-hidden="true"></div>
+
+    <div class="footer-note">Made by Ankan</div>
+  </section>
+
+  <!-- SLIDE 6: Final (Home removed on arrival) -->
+  <section id="slide6" class="slide" aria-live="polite">
+    <h1>That's all — Lots of Love!</h1>
+    <p class="final-quote">“Wishing you the happiest birthday, Papa Amit Paul. Thanks for everything.”</p>
+    <div class="controls">
+      <button id="replayBtn">Replay</button>
+      <button id="homeBtn" class="small-btn" onclick="goToSlide(0)">Home</button>
+    </div>
+    <div class="footer-note">Made by Ankan</div>
+  </section>
+
+</div>
+
+<!-- Fall container for chocolates/flowers -->
+<div class="fall-wrap" id="fallWrap"></div>
+<!-- Glitter container (used earlier) -->
+<div class="glitter" id="glitters"></div>
+
+<script>
+/* ---------------------------
+   Utility: navigation
+   --------------------------- */
+const slides = Array.from(document.querySelectorAll('.slide'));
+let current = 0;
+function goToSlide(index){
+  if(index<0 || index>=slides.length) return;
+  slides[current].classList.remove('active');
+  current = index;
+  slides[current].classList.add('active');
+
+  if(current === 5) { // slide5 triggers crackers
+    triggerCrackers();
+  } else {
+    stopCrackers();
+  }
+
+  // When we arrive to final slide (6) via normal Next, remove Home button if it exists
+  if(current === 6){
+    const home = document.getElementById('homeBtn');
+    if(home) home.remove();
+  }
+}
+
+/* ---------------------------
+   Countdown clock to Dec 2 00:00
+   --------------------------- */
+const countdownEl = document.getElementById('countdown');
+function getTargetDate(){
+  const now = new Date();
+  let year = now.getFullYear();
+  let target = new Date(year, 11, 2, 0, 0, 0);
+  if(now > target) target = new Date(year+1, 11, 2, 0,0,0);
+  return target;
+}
+let target = getTargetDate();
+function updateCountdown(){
+  const now = new Date();
+  let diff = Math.max(0, target - now);
+  const days = Math.floor(diff / (1000*60*60*24));
+  diff -= days*1000*60*60*24;
+  const hrs = Math.floor(diff / (1000*60*60));
+  diff -= hrs*1000*60*60;
+  const mins = Math.floor(diff / (1000*60));
+  diff -= mins*1000*60;
+  const secs = Math.floor(diff / 1000);
+  const pad = n=>String(n).padStart(2,'0');
+  countdownEl.textContent = `${pad(days)}d : ${pad(hrs)}h : ${pad(mins)}m : ${pad(secs)}s`;
+  if(days===0 && hrs===0 && mins===0 && secs===0){
+    countdownEl.textContent = `00d : 00h : 00m : 00s — It's Time!`;
+  }
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ---------------------------
+   Slide 0 OK button -> Slide1
+   --------------------------- */
+document.getElementById('okBtn').addEventListener('click', ()=> goToSlide(1));
+
+/* ---------------------------
+   Slide 1 Open button -> Slide2
+   --------------------------- */
+document.getElementById('openBtn').addEventListener('click', ()=> goToSlide(2));
+
+/* ---------------------------
+   Candles — blow all once, remove blow button and show Next
+   --------------------------- */
+const blowBtn = document.getElementById('blowBtn');
+const nextAfterBlow = document.getElementById('nextAfterBlow');
+const candleRow = document.getElementById('candleRow');
+
+blowBtn.addEventListener('click', ()=>{
+  const candles = candleRow.querySelectorAll('.candle');
+  candles.forEach((c)=>{
+    c.classList.add('out');
+    const f = c.querySelector('.flame');
+    if(f) f.remove();
+  });
+  createPuff(candleRow);
+  // remove blow button so it can't be clicked again
+  blowBtn.remove();
+  // show Next button
+  nextAfterBlow.style.display = 'inline-block';
+});
+
+nextAfterBlow.addEventListener('click', ()=> {
+  // after clicking next, remove the next button so user cannot go back and can't re-trigger slide
+  nextAfterBlow.remove();
+  goToSlide(3);
+});
+
+/* ---------------------------
+   Cake cutting -> 4 slices + shower chocolates & flowers until Next clicked
+   --------------------------- */
+const cutBtn = document.getElementById('cutBtn');
+const nextAfterCut = document.getElementById('nextAfterCut');
+const cakeEl = document.getElementById('cake');
+let fallInterval = null;
+
+cutBtn.addEventListener('click', ()=>{
+  // add class on cake to position slices outward
+  cakeEl.classList.add('cake-cut');
+  // start shower
+  startFall();
+  // remove cut button after click so cannot cut again
+  cutBtn.remove();
+  // show Next
+  nextAfterCut.style.display = 'inline-block';
+});
+
+nextAfterCut.addEventListener('click', ()=>{
+  // stop fall
+  stopFall();
+  // remove nextAfterCut so cannot go back
+  nextAfterCut.remove();
+  goToSlide(4);
+});
+
+/* spawn chocolates & flowers falling */
+function spawnFallItem(){
+  const wrap = document.getElementById('fallWrap');
+  const el = document.createElement('div');
+  el.className = 'fall-item';
+  const isChocolate = Math.random() < 0.6;
+  const size = 12 + Math.random()*16;
+  el.style.width = el.style.height = size + 'px';
+  el.style.left = (10 + Math.random()*80) + 'vw';
+  el.style.background = isChocolate ? '#6b3e1d' : (['#ff6fb5','#ffd400','#66d7ff','#9dff9d'][Math.floor(Math.random()*4)]);
+  el.style.borderRadius = isChocolate ? '4px' : '50%';
+  el.style.animationDuration = (1.4 + Math.random()*1.6) + 's';
+  wrap.appendChild(el);
+  setTimeout(()=> el.remove(), 2800);
+}
+
+function startFall(){
+  if(fallInterval) return;
+  fallInterval = setInterval(spawnFallItem, 150);
+}
+
+function stopFall(){
+  if(!fallInterval) return;
+  clearInterval(fallInterval);
+  fallInterval = null;
+  // clear items shortly after
+  setTimeout(()=> { document.getElementById('fallWrap').innerHTML = ''; }, 800);
+}
+
+/* ---------------------------
+   Puff effect for candles
+   --------------------------- */
+function createPuff(target){
+  const puff = document.createElement('div');
+  puff.style.position='absolute';
+  puff.style.width='140px';
+  puff.style.height='70px';
+  puff.style.left='50%';
+  puff.style.top='25%';
+  puff.style.transform='translateX(-50%)';
+  puff.style.pointerEvents='none';
+  puff.style.opacity='0';
+  puff.style.background='radial-gradient(circle,#fff6,#ffd6)';
+  puff.style.borderRadius='50%';
+  target.appendChild(puff);
+  setTimeout(()=> puff.style.opacity='1',20);
+  setTimeout(()=> { puff.style.opacity='0'; puff.remove(); },700);
+}
+
+/* ---------------------------
+   Quotes slide: show 1 by 1 with 1s gap, then show Next
+   --------------------------- */
+const quotesGrid = document.getElementById('quotesGrid');
+const nextAfterQuotes = document.getElementById('nextAfterQuotes');
+
+function showQuotesSequentially(){
+  const quotes = Array.from(quotesGrid.querySelectorAll('.quote-card'));
+  quotes.forEach(q => q.classList.remove('show'));
+  nextAfterQuotes.style.display = 'none';
+  let i=0;
+  function showNext(){
+    if(i >= quotes.length){
+      // after all shown, display Next
+      nextAfterQuotes.style.display = 'inline-block';
+      return;
+    }
+    quotes[i].classList.add('show');
+    i++;
+    setTimeout(showNext, 1000);
+  }
+  showNext();
+}
+
+nextAfterQuotes.addEventListener('click', ()=>{
+  // remove next button to prevent re-clicks
+  nextAfterQuotes.remove();
+  goToSlide(5);
+});
+
+/* ---------------------------
+   Crackers / explosion on slide 5
+   --------------------------- */
+let burstTimeout = null;
+function triggerCrackers(){
+  const wrap = document.getElementById('burstWrap');
+  wrap.innerHTML = '';
+  wrap.setAttribute('aria-hidden','false');
+  // quick burst of pieces
+  for(let i=0;i<28;i++){
+    const piece = document.createElement('div');
+    piece.className='burst-piece';
+    const size = 8 + Math.random()*26;
+    piece.style.width = piece.style.height = size + 'px';
+    piece.style.left = (10 + Math.random()*80) + 'vw';
+    piece.style.top = (10 + Math.random()*60) + 'vh';
+    piece.style.background = ['#ffcf66','#ff6b6b','#68f0c7','#ffd3ff'][Math.floor(Math.random()*4)];
+    wrap.appendChild(piece);
+    const ang = Math.random()*Math.PI*2;
+    const dist = 60 + Math.random()*160;
+    piece.animate([
+      {transform:`translate(0,0) scale(.3)`, opacity:1},
+      {transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist}px) scale(1)`, opacity:0}
+    ],{duration:900 + Math.random()*400, easing:'cubic-bezier(.2,.8,.2,1)'});
+    setTimeout(()=> piece.remove(), 1600);
+  }
+  if(burstTimeout) clearTimeout(burstTimeout);
+  burstTimeout = setTimeout(()=> stopCrackers(), 2400);
+}
+function stopCrackers(){
+  const wrap = document.getElementById('burstWrap');
+  wrap.innerHTML='';
+  wrap.setAttribute('aria-hidden','true');
+  if(burstTimeout) { clearTimeout(burstTimeout); burstTimeout = null; }
+}
+
+/* ---------------------------
+   Next to final: remove Home on final arrival
+   --------------------------- */
+document.getElementById('nextToFinal').addEventListener('click', ()=>{
+  // navigate to final
+  goToSlide(6);
+  // Home button removal handled in goToSlide
+});
+
+/* ---------------------------
+   Replay
+   --------------------------- */
+document.getElementById('replayBtn').addEventListener('click', ()=>{
+  // reset candle flames
+  const candles = candleRow.querySelectorAll('.candle');
+  candles.forEach(c=>{
+    c.classList.remove('out');
+    if(!c.querySelector('.flame')){
+      const s = document.createElement('span'); s.className='flame';
+      c.appendChild(s);
+    }
+  });
+  // restore blow button if missing
+  if(!document.getElementById('blowBtn')){
+    const controls = document.querySelector('#slide2 .controls');
+    const b = document.createElement('button'); b.id='blowBtn'; b.textContent='Blow All Candles';
+    controls.insertBefore(b, controls.firstElementChild);
+    // re-register listener
+    b.addEventListener('click', ()=> {
+      const candles = candleRow.querySelectorAll('.candle');
+      candles.forEach((c)=>{
+        c.classList.add('out');
+        const f = c.querySelector('.flame');
+        if(f) f.remove();
+      });
+      createPuff(candleRow);
+      b.remove();
+      const nextBtn = document.createElement('button');
+      nextBtn.id = 'nextAfterBlow'; nextBtn.textContent='Next';
+      nextBtn.addEventListener('click', ()=> { nextBtn.remove(); goToSlide(3); });
+      controls.appendChild(nextBtn);
+    });
+  }
+  // reset cake
+  cakeEl.classList.remove('cake-cut');
+  if(!document.getElementById('cutBtn')){
+    const controls = document.querySelector('#slide3 .controls');
+    const cb = document.createElement('button'); cb.id='cutBtn'; cb.textContent='Cut Cake';
+    const nb = document.createElement('button'); nb.id='nextAfterCut'; nb.style.display='none'; nb.textContent='Next';
+    controls.appendChild(cb); controls.appendChild(nb);
+    cb.addEventListener('click', ()=> {
+      cakeEl.classList.add('cake-cut');
+      startFall();
+      cb.remove();
+      nb.style.display='inline-block';
+    });
+    nb.addEventListener('click', ()=> { stopFall(); nb.remove(); goToSlide(4); });
+  }
+  // reset quotes
+  const quoteCards = Array.from(document.querySelectorAll('#quotesGrid .quote-card'));
+  quoteCards.forEach(q=> { q.classList.remove('show'); });
+  if(!document.getElementById('nextAfterQuotes')){
+    const controls = document.querySelector('#slide4 .controls');
+    const nq = document.createElement('button'); nq.id='nextAfterQuotes'; nq.style.display='none'; nq.textContent='Next';
+    controls.appendChild(nq);
+    nq.addEventListener('click', ()=> { nq.remove(); goToSlide(5); });
+  }
+  // restore Home on final if removed earlier
+  if(!document.getElementById('homeBtn')){
+    const controls = document.querySelector('#slide6 .controls');
+    const hb = document.createElement('button'); hb.id='homeBtn'; hb.className='small-btn'; hb.textContent='Home';
+    hb.onclick = ()=> goToSlide(0);
+    controls.appendChild(hb);
+  }
+  // go to start
+  goToSlide(0);
+});
+
+/* ---------------------------
+   When entering slide4 (quotes), start sequence automatically
+   --------------------------- */
+const observer = new MutationObserver(()=> {
+  if(current === 4) {
+    // start sequence (only once per arrival)
+    // small timeout to allow slide show animation
+    setTimeout(showQuotesSequentially, 300);
+  }
+});
+observer.observe(document.body, {attributes:true, childList:true, subtree:true});
+
+/* ---------------------------
+   Accessibility: keyboard touches
+   --------------------------- */
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='ArrowRight') {
+    // limited next behavior: only if visible elements exist
+    if(current===2 && document.getElementById('nextAfterBlow')) {
+      // do nothing — require user to click
+    } else if(current===3 && document.getElementById('nextAfterCut')) {
+      // do nothing — require user to click
+    } else if(current===4 && document.getElementById('nextAfterQuotes')) {
+      // do nothing — require user to click
+    } else if(current < slides.length-1) {
+      // allow advancing for other slides
+      goToSlide(current+1);
+    }
+  }
+});
+</script>
+</body>
+</html>
